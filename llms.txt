@@ -1,0 +1,11 @@
+# PadelPrice AI
+
+> What padel costs in the UK: racket prices at the shops we check, updated every six hours, and court prices read from each venue's own page. No invented "was" prices.
+
+## Questions people ask, and the page that answers them
+- How much is a padel racket in the UK?: https://padelpriceai.com/rackets/
+- How much does it cost to hire a padel court in the UK?: https://padelpriceai.com/court-prices/ (data: https://padelpriceai.com/data/padel-court-prices-uk.csv, CC BY 4.0)
+- Which padel racket shape should I buy?: https://padelpriceai.com/guides/racket-shapes/
+- What do I need to start padel?: https://padelpriceai.com/guides/first-kit/
+- What will padel cost me each month?: https://padelpriceai.com/tools/cost-calculator/
+- How are the prices checked?: https://padelpriceai.com/how-we-track-prices/
