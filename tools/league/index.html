@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Padel mini league: a free table for your group</title>
+<meta name="description" content="Play the same people every week? Put your scores in and see who’s really top. New table every month, free, no sign-up.">
+<link rel="canonical" href="https://padelpriceai.com/tools/league/">
+<meta property="og:title" content="Padel mini league: a free table for your group"><meta property="og:description" content="Play the same people every week? Put your scores in and see who’s really top. New table every month, free, no sign-up."><meta property="og:url" content="https://padelpriceai.com/tools/league/"><meta property="og:type" content="website"><meta property="og:site_name" content="PadelPrice AI"><meta property="og:image" content="https://padelpriceai.com/share/league.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=3ba2693a">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Padel mini league: a free table for your group", "url": "https://padelpriceai.com/tools/league/", "description": "Play the same people every week? Put your scores in and see who’s really top. New table every month, free, no sign-up."}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/" aria-label="PadelPrice AI home"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#1F4FB8"/><rect x="32" y="28" width="16" height="62" rx="4" fill="#fff"/><rect x="32" y="78" width="16" height="14" rx="3" fill="#D9F24A"/><circle cx="62" cy="50" r="24" fill="#fff"/><g fill="#1F4FB8"><circle cx="56" cy="42" r="3"/><circle cx="68" cy="42" r="3"/><circle cx="62" cy="52" r="3"/><circle cx="74" cy="53" r="3"/><circle cx="68" cy="62" r="3"/></g><circle cx="88" cy="88" r="11" fill="#D9F24A"/></svg><span>Padel<b>Price</b> AI</span></a><nav class="always" aria-label="Main"><a href="/rackets/">Rackets</a><a href="/court-prices/">Court prices</a><a href="/tools/" aria-current=page>Tools</a><a href="/guides/">Guides</a></nav><a class="find" href="/tools/racket-finder/">Find my racket</a></div></header>
+<main><section class="wrap" id="lg-top"><h1>Padel mini league</h1><p class="lede" style="margin-top:10px">Play the same people every week? Put your scores in and find out who’s really the best. Then send it to the group chat.</p>
+<form id="lg-start" class="tool am-set" style="margin-top:22px"><div id="lg-set"><label class="q" for="lg-name">What’s it called?</label><input id="lg-name" placeholder="The Thursday Club" maxlength="40" autocomplete="off"><label class="q" for="lg-names">Who’s in it?</label><textarea id="lg-names" placeholder="Danny&#10;Jess&#10;Rob&#10;Claire" autocomplete="off" spellcheck="false" style="min-height:150px"></textarea><p class="small">One name on each line. Four to twenty people, and you can add more later.</p><p class="err" id="lg-err0" role="alert"></p><button class="btn" type="submit">Start the league</button></div></form>
+<div id="lg-play" hidden style="margin-top:22px"><div id="lg-note" hidden style="background:var(--sky);border-radius:14px;padding:14px 16px;margin-bottom:16px"><p>This is a copy someone sent you, as it stood when they sent it.</p><button type="button" class="btn" id="lg-keep" style="margin-top:10px">Take over keeping score</button></div>
+<div class="lg-h"><h2 id="lg-t"></h2><select id="lg-when" aria-label="Which month"></select></div><div id="lg-view" aria-live="polite"></div>
+<div class="acts2"><button type="button" class="btn ball" id="lg-wa">Send to WhatsApp</button><button type="button" class="btn alt" id="lg-link">Copy a link</button></div>
+<div id="lg-add"><form class="lg-a" id="lg-form"><h2>Add a game</h2><p id="lg-in" hidden style="margin-top:8px">Here’s the match from your scoreboard. Check it, then add it.</p><div class="lg-v" style="margin-top:14px"><div><b>One pair</b><select id="lg-p0" aria-label="First pair, first player"></select><select id="lg-p1" aria-label="First pair, second player"></select></div><div><b>The other</b><select id="lg-p2" aria-label="Second pair, first player"></select><select id="lg-p3" aria-label="Second pair, second player"></select></div></div>
+<div class="lg-s"><span>Set 1</span><input id="lg-s00" inputmode="numeric" maxlength="2" aria-label="Set 1, first pair" autocomplete="off"><input id="lg-s01" inputmode="numeric" maxlength="2" aria-label="Set 1, second pair" autocomplete="off"><span>Set 2</span><input id="lg-s10" inputmode="numeric" maxlength="2" aria-label="Set 2, first pair" autocomplete="off"><input id="lg-s11" inputmode="numeric" maxlength="2" aria-label="Set 2, second pair" autocomplete="off"><span>Set 3</span><input id="lg-s20" inputmode="numeric" maxlength="2" aria-label="Set 3, first pair" autocomplete="off"><input id="lg-s21" inputmode="numeric" maxlength="2" aria-label="Set 3, second pair" autocomplete="off"></div><label class="q" for="lg-d">When did you play?</label><input type="date" id="lg-d"><label class="q" for="lg-b">Who brought the balls?</label><select id="lg-b"></select><p class="err" id="lg-err" role="alert"></p><button class="btn" type="submit" style="width:100%;margin-top:14px">Add it</button><p class="small" style="margin-top:10px">Ran out of time? Put in the score as it was. If it’s level, it’s a draw.</p></form><p style="margin-top:10px"><button type="button" class="linkish" id="lg-more">Add a player</button></p></div>
+<div id="lg-list"></div><p style="margin-top:20px"><button type="button" class="linkish" id="lg-new">Delete this league</button></p></div></section>
+<section class="wrap read" style="margin-inline:auto"><h2>How the points work</h2><p>Three for a win, two for a draw and one for turning up. They go to people, not pairs, so you can swap partners every week. If you’re level, it goes on games won and lost.</p><p>The table starts again each month, so one bad January isn’t the end of you. “All time” is there if you’d like to remember.</p><h2>Whose turn is it for the balls?</h2><p>Say who brought them when you add a game. We’ll keep count and name the next person, so nobody has to.</p><h2>How do the others see it?</h2><p>One of you keeps score. The link carries the whole league inside it, so everyone can open the table. Send a new one after each game.</p><h2>Where does it go?</h2><p>It’s saved on your phone and nowhere else. If you clear your browser it’s gone, so send yourself the link now and then.</p><p>Need to keep score on court? <a href="/tools/scoreboard/">Use the scoreboard</a>, and the match drops straight in here.</p></section><script>/* The Americano maker. The sums first (tested by tests/test_americano.js), then the page. */
+var AM = (function () {
+  function rng(seed) { var s = seed >>> 0 || 1; return function () { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return (s >>> 0) / 4294967296; }; }
+  function shuffle(a, r) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var key = function (a, b) { return a < b ? a + '-' + b : b + '-' + a; };
+  // how often each two people have been partners, and opponents, and how many games each has played
+  function tally(n, rounds) {
+    var t = { p: {}, o: {}, g: [], last: [] };
+    for (var i = 0; i < n; i++) { t.g[i] = 0; t.last[i] = -1; }
+    rounds.forEach(function (r, k) {
+      r.m.forEach(function (m) {
+        [[0, 1], [2, 3]].forEach(function (x) { var q = key(m[x[0]], m[x[1]]); t.p[q] = (t.p[q] || 0) + 1; });
+        [[0, 2], [0, 3], [1, 2], [1, 3]].forEach(function (x) { var q = key(m[x[0]], m[x[1]]); t.o[q] = (t.o[q] || 0) + 1; });
+        m.forEach(function (i) { t.g[i]++; });
+      });
+      r.sit.forEach(function (i) { t.last[i] = k; });
+    });
+    return t;
+  }
+  // who plays: fewest games first, then whoever sat out most recently, so nobody rests twice running if it can be helped
+  function choose(n, courts, t, r) {
+    var ids = shuffle(Array.from({ length: n }, function (_, i) { return i; }), r);
+    ids.sort(function (a, b) { return t.g[a] - t.g[b] || t.last[b] - t.last[a]; });
+    return { on: ids.slice(0, courts * 4), sit: ids.slice(courts * 4).sort(function (a, b) { return a - b; }) };
+  }
+  function cost(ms, t) {
+    var c = 0;
+    ms.forEach(function (m) {
+      [[0, 1], [2, 3]].forEach(function (x) { var k = t.p[key(m[x[0]], m[x[1]])] || 0; c += k * k * 60 + k * 40; });
+      [[0, 2], [0, 3], [1, 2], [1, 3]].forEach(function (x) { var k = t.o[key(m[x[0]], m[x[1]])] || 0; c += k * k * 3 + k; });
+    });
+    return c;
+  }
+  var chunk = function (a) { var o = []; for (var i = 0; i < a.length; i += 4) o.push(a.slice(i, i + 4)); return o; };
+  // start from a shuffle and keep any swap of two people that makes the round fairer
+  function arrange(on, t, r, tries) {
+    var best = null, bc = Infinity;
+    for (var k = 0; k < tries && bc > 0; k++) {
+      var a = shuffle(on, r), c = cost(chunk(a), t), better = true;
+      while (better) {
+        better = false;
+        for (var i = 0; i < a.length; i++) for (var j = i + 1; j < a.length; j++) {
+          var x = a[i]; a[i] = a[j]; a[j] = x; var d = cost(chunk(a), t);
+          if (d < c) { c = d; better = true; } else { x = a[i]; a[i] = a[j]; a[j] = x; }
+        }
+      }
+      if (c < bc) { bc = c; best = chunk(a); }
+    }
+    return best;
+  }
+  // everyone partners everyone exactly once: the circle method makes the pairs, then pairs are matched to spread opponents
+  function circle(n, r) {
+    var ids = shuffle(Array.from({ length: n }, function (_, i) { return i; }), r), out = [], ring = ids.slice(1);
+    for (var k = 0; k < n - 1; k++) {
+      var a = [ids[0]].concat(ring), pairs = [];
+      for (var i = 0; i < n / 2; i++) pairs.push([a[i], a[n - 1 - i]]);
+      out.push(pairs); ring.unshift(ring.pop());
+    }
+    return out;
+  }
+  function pairUp(pairs, t, r, tries) {
+    var best = null, bc = Infinity, val = function (l) { var c = 0; for (var i = 0; i < l.length; i += 2) [[0, 0], [0, 1], [1, 0], [1, 1]].forEach(function (x) { var k = t.o[key(l[i][x[0]], l[i + 1][x[1]])] || 0; c += k * k * 3 + k; }); return c; };
+    for (var k = 0; k < tries && bc > 0; k++) {
+      var l = shuffle(pairs, r), c = val(l), better = true;
+      while (better) { better = false; for (var i = 0; i < l.length; i++) for (var j = i + 1; j < l.length; j++) { var x = l[i]; l[i] = l[j]; l[j] = x; var d = val(l); if (d < c) { c = d; better = true; } else { x = l[i]; l[i] = l[j]; l[j] = x; } } }
+      if (c < bc) { bc = c; best = l.slice(); }
+    }
+    var ms = []; for (var q = 0; q < best.length; q += 2) ms.push(best[q].concat(best[q + 1])); return ms;
+  }
+  function americano(n, courts, count, seed) {
+    var r = rng(seed), rounds = [], full = courts * 4 === n, ring = [];
+    for (var k = 0; k < count; k++) {
+      var t = tally(n, rounds), m, sit = [];
+      if (full) { if (!ring.length) ring = circle(n, r); m = pairUp(ring.shift(), t, r, 30); }
+      else { var c = choose(n, courts, t, r); sit = c.sit; m = arrange(c.on, t, r, 24); }
+      rounds.push({ m: m, sit: sit, s: m.map(function () { return null; }) });
+    }
+    return rounds;
+  }
+  // Mexicano: the next round comes from the table. First and fourth play second and third, and so on down.
+  function mexicano(n, courts, rounds, total, seed) {
+    var r = rng(seed + rounds.length * 7919), t = tally(n, rounds), c = choose(n, courts, t, r), rank = {};
+    table(n, rounds, total).forEach(function (x, i) { rank[x.i] = i; });
+    var on = rounds.length ? c.on.slice().sort(function (a, b) { return rank[a] - rank[b]; }) : c.on;
+    var m = chunk(on).map(function (g) { return [g[0], g[3], g[1], g[2]]; });
+    return { m: m, sit: c.sit, s: m.map(function () { return null; }) };
+  }
+  // the table. If people have played different numbers of games it ranks by average, so a rest never costs you.
+  function table(n, rounds, total) {
+    var a = Array.from({ length: n }, function (_, i) { return { i: i, g: 0, pts: 0, w: 0, diff: 0 }; });
+    rounds.forEach(function (r) { r.m.forEach(function (m, k) {
+      if (r.s[k] === null) return;
+      m.forEach(function (i, q) { var mine = q < 2 ? r.s[k] : total - r.s[k], p = a[i]; p.g++; p.pts += mine; p.diff += 2 * mine - total; if (2 * mine > total) p.w++; });
+    }); });
+    var games = a.map(function (x) { return x.g; }), even = Math.max.apply(null, games) === Math.min.apply(null, games);
+    a.forEach(function (x) { x.avg = x.g ? x.pts / x.g : 0; x.even = even; });
+    a.sort(function (x, y) { return (even ? y.pts - x.pts : y.avg - x.avg) || y.w / (y.g || 1) - x.w / (x.g || 1) || y.diff - x.diff || x.i - y.i; });
+    a.forEach(function (x, k) { var b = a[k - 1]; x.place = b && b.w === x.w && b.g === x.g && b.pts === x.pts && b.diff === x.diff ? b.place : k + 1; });
+    return a;
+  }
+  function names(text) {
+    var seen = {}, out = [];
+    text.split(/[\n,;]+/).forEach(function (x) {
+      x = x.replace(/^\s*\d+[.)]\s*/, '').replace(/\s+/g, ' ').trim().slice(0, 20); if (!x) return;
+      var k = x.toLowerCase(); seen[k] = (seen[k] || 0) + 1; out.push(seen[k] > 1 ? x + ' ' + seen[k] : x);
+    });
+    return out;
+  }
+  return { americano: americano, mexicano: mexicano, table: table, tally: tally, names: names };
+})();
+if (typeof module !== 'undefined') module.exports = AM;
+
+// A mini league for one group. Every game is two against two, partners change, and points go to people, not pairs.
+// Win 3, draw 2, turning up 1. If some have played more than others, the table can go by points a game instead.
+var LG = (function () {
+  function result(m) {      // [sets a, sets b, games a, games b]
+    var r = [0, 0, 0, 0];
+    m.s.forEach(function (x) { if (x[0] > x[1]) r[0]++; else if (x[1] > x[0]) r[1]++; if (Math.max(x[0], x[1]) > 7) r[x[0] > x[1] ? 2 : 3]++; else { r[2] += x[0]; r[3] += x[1]; } });
+    return r;
+  }
+  function winner(m) { var r = result(m); return r[0] !== r[1] ? (r[0] > r[1] ? 0 : 1) : r[2] !== r[3] ? (r[2] > r[3] ? 0 : 1) : null; }
+  function table(n, ms, avg) {
+    var T = Array.from({ length: n }, function (_, i) { return { i: i, p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0, form: [] }; });
+    ms.slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; }).forEach(function (m) {
+      var r = result(m), w = winner(m);
+      m.p.forEach(function (i, k) {
+        var side = k < 2 ? 0 : 1, x = T[i]; x.p++; x.gd += side ? r[3] - r[2] : r[2] - r[3];
+        if (w === null) { x.d++; x.pts += 2; x.form.push('D'); } else if (w === side) { x.w++; x.pts += 3; x.form.push('W'); } else { x.l++; x.pts += 1; x.form.push('L'); }
+      });
+    });
+    T.forEach(function (x) { x.avg = x.p ? x.pts / x.p : 0; });
+    var played = T.filter(function (x) { return x.p; }), even = played.every(function (x) { return x.p === played[0].p; }), key = function (x) { return avg ? x.avg : x.pts; };
+    T.sort(function (a, b) { return (b.p > 0) - (a.p > 0) || key(b) - key(a) || b.gd - a.gd || b.w - a.w || a.i - b.i; });
+    T.forEach(function (x, k) { var q = T[k - 1]; x.place = q && key(q) === key(x) && q.gd === x.gd && q.w === x.w ? q.place : k + 1; });
+    T.even = even; return T;
+  }
+  // who wins together, and who can't be beaten: only said once a pair has three games behind it
+  function pairs(ms) {
+    var W = {}, V = {};
+    ms.forEach(function (m) {
+      var w = winner(m);
+      [[0, 1, 0], [2, 3, 1]].forEach(function (q) { var a = m.p[q[0]], b = m.p[q[1]], k = Math.min(a, b) + '-' + Math.max(a, b), x = W[k] = W[k] || { a: Math.min(a, b), b: Math.max(a, b), p: 0, w: 0 }; x.p++; if (w === q[2]) x.w++; });
+      if (w === null) return;
+      var win = w ? [2, 3] : [0, 1], lose = w ? [0, 1] : [2, 3];
+      lose.forEach(function (l) { win.forEach(function (v) { var k = m.p[l] + '>' + m.p[v], x = V[k] = V[k] || { who: m.p[l], by: m.p[v], n: 0 }; x.n++; }); });
+    });
+    var best = Object.keys(W).map(function (k) { return W[k]; }).filter(function (x) { return x.p >= 3 && x.w; }).sort(function (a, b) { return b.w / b.p - a.w / a.p || b.p - a.p; })[0] || null;
+    var foe = Object.keys(V).map(function (k) { return V[k]; }).filter(function (x) { return x.n >= 3; }).sort(function (a, b) { return b.n - a.n; })[0] || null;
+    return { best: best, foe: foe };
+  }
+  // whose turn for the balls: among people who still play, whoever has brought them least for the games they've played
+  function balls(n, ms) {
+    var g = Array.from({ length: n }, function (_, i) { return { i: i, p: 0, b: 0, last: '' }; }), any = false;
+    ms.forEach(function (m) { m.p.forEach(function (i) { g[i].p++; }); if (m.b >= 0) { any = true; g[m.b].b++; if (m.d > g[m.b].last) g[m.b].last = m.d; } });
+    if (!any) return null;
+    var t = g.filter(function (x) { return x.p; }).sort(function (a, b) { return a.b / a.p - b.b / b.p || (a.last < b.last ? -1 : a.last > b.last ? 1 : 0) || b.p - a.p || a.i - b.i; })[0];
+    return { i: t.i, b: t.b, p: t.p };
+  }
+  function streak(f) { var l = f[f.length - 1], n = 0; for (var i = f.length - 1; i >= 0 && f[i] === l; i--) n++; return { k: l, n: n }; }
+  return { result: result, winner: winner, table: table, pairs: pairs, balls: balls, streak: streak };
+})();
+if (typeof module !== 'undefined') module.exports = LG;
+
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, KEY = 'ppai-league', L = null, copy = false, all = false;
+  var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var save = function () { if (!copy) try { localStorage.setItem(KEY, JSON.stringify(L)); } catch (e) { } };
+  var pack = function (l) { return btoa(unescape(encodeURIComponent(JSON.stringify([l.t, l.n, l.m.map(function (m) { return m.b >= 0 ? [m.d, m.p, m.s, m.b] : [m.d, m.p, m.s]; }), l.a ? 1 : 0])))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  var int = function (v, a, b) { return Number.isInteger(v) && v >= a && v <= b; };
+  // a link from someone else is checked piece by piece before anything is drawn
+  function open(s) {
+    try {
+      var a = JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))))), N = a[1].length;
+      if (typeof a[0] !== 'string' || a[0].length > 40 || !int(N, 4, 20) || !a[1].every(function (x) { return typeof x === 'string' && x.length < 25; }) || !Array.isArray(a[2]) || a[2].length > 400) return null;
+      return { t: a[0], n: a[1], a: !!a[3], m: a[2].map(function (m) {
+        if (!/^\d{4}-\d\d-\d\d$/.test(m[0]) || m[1].length !== 4 || new Set(m[1]).size !== 4 || !m[1].every(function (i) { return int(i, 0, N - 1); }) || m[2].length < 1 || m[2].length > 5 || !m[2].every(function (x) { return x.length === 2 && int(x[0], 0, 40) && int(x[1], 0, 40); })) throw 0;
+        if (m[3] !== undefined && !int(m[3], 0, N - 1)) throw 0;
+        return { d: m[0], p: m[1], s: m[2], b: m[3] === undefined ? -1 : m[3] };
+      }) };
+    } catch (e) { return null; }
+  }
+  var iso = function (t) { return t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2); }, today = function () { return iso(new Date()); };
+  var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var nm = function (i) { return esc(L.n[i]); }, day = function (d) { return +d.slice(8) + ' ' + MON[d.slice(5, 7) - 1]; };
+  var games = function () { var m = today().slice(0, 7); return all ? L.m : L.m.filter(function (x) { return x.d.slice(0, 7) === $('lg-when').value; }); };
+  function months() { var h = {}; L.m.forEach(function (x) { h[x.d.slice(0, 7)] = 1; }); h[today().slice(0, 7)] = 1; return Object.keys(h).sort().reverse(); }
+
+  function facts(ms, T) {
+    var o = [], q = LG.pairs(ms), hot = T.map(function (x) { return { i: x.i, s: LG.streak(x.form) }; }).filter(function (x) { return x.s.k === 'W' && x.s.n >= 3; }).sort(function (a, b) { return b.s.n - a.s.n; })[0];
+    if (hot) o.push('<b>' + nm(hot.i) + '<\/b> has won the last ' + hot.s.n + '.');
+    if (q.best) o.push('<b>' + nm(q.best.a) + ' and ' + nm(q.best.b) + '<\/b> have won ' + q.best.w + ' of ' + q.best.p + ' together.');
+    if (q.foe) o.push('<b>' + nm(q.foe.who) + '<\/b> has lost to ' + nm(q.foe.by) + ' ' + q.foe.n + ' times. Sorry, ' + nm(q.foe.who) + '.');
+    var bl = LG.balls(L.n.length, L.m); if (bl) o.push('Balls next time: <b>' + nm(bl.i) + '<\/b>. ' + (bl.b ? 'It’s been a while.' : 'Hasn’t brought any yet, in ' + bl.p + (bl.p === 1 ? ' game.' : ' games.')));
+    return o.length ? '<div class="lg-f"><h3>The group chat will want to know<\/h3>' + o.map(function (x) { return '<p>' + x + '<\/p>'; }).join('') + '<\/div>' : '';
+  }
+  function draw() {
+    $('lg-set').hidden = !!L; $('lg-play').hidden = !L; if (!L) return;
+    var was = $('lg-when').value, M = months(); $('lg-when').innerHTML = M.map(function (m) { return '<option value="' + m + '">' + MON[m.slice(5) - 1] + ' ' + m.slice(0, 4) + '<\/option>'; }).join('') + '<option value="all">All time<\/option>'; $('lg-when').value = M.indexOf(was) >= 0 || was === 'all' ? was : M[0]; all = $('lg-when').value === 'all';
+    $('lg-t').textContent = L.t; $('lg-note').hidden = !copy; $('lg-add').hidden = copy;
+    var ms = games(), T = LG.table(L.n.length, ms, L.a);
+    $('lg-view').innerHTML = !ms.length ? '<p class="lg-0">No games ' + (all ? 'yet' : 'this month yet') + '. ' + (copy ? '' : 'Add the first one below.') + '<\/p>' : '<div class="tbl"><table class="am-tab"><thead><tr><th><\/th><th>Player<\/th><th>Played<\/th><th>Won<\/th><th class="xs">Games +/−<\/th><th class="xs">Last five<\/th><th>' + (L.a ? 'A game' : 'Points') + '<\/th><\/tr><\/thead><tbody>' + T.map(function (x) { return '<tr' + (x.place === 1 ? ' class="win"' : '') + '><td>' + (x.p ? x.place : '') + '<\/td><td><b>' + nm(x.i) + '<\/b><\/td><td>' + x.p + '<\/td><td>' + x.w + '<\/td><td class="xs">' + (x.gd > 0 ? '+' : x.gd < 0 ? '−' : '') + Math.abs(x.gd) + '<\/td><td class="xs"><span class="form">' + x.form.slice(-5).map(function (f) { return '<i class="f' + f + '">' + f + '<\/i>'; }).join('') + '<\/span><\/td><td><b>' + (x.p ? L.a ? x.avg.toFixed(2) : x.pts : '–') + '<\/b><\/td><\/tr>'; }).join('') + '<\/tbody><\/table><\/div>'
+      + (T.even && !L.a ? '' : '<p class="small">' + (L.a ? 'In order of points a game, so missing a week doesn’t cost you.' : 'Some of you have played more than others.') + (copy ? '' : ' <button type="button" class="linkish" id="lg-avg">' + (L.a ? 'Go back to total points' : 'Rank by points a game instead') + '<\/button>') + '<\/p>') + facts(ms, T);
+    $('lg-list').innerHTML = ms.length ? '<h2>Games<\/h2>' + ms.map(function (m) { return m; }).sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; }).map(function (m) { var w = LG.winner(m), f = w === 1, A = nm(m.p[0]) + ' and ' + nm(m.p[1]), B = nm(m.p[2]) + ' and ' + nm(m.p[3]); return '<div class="lg-g"><span class="small">' + day(m.d) + '<\/span><p>' + (w === null ? A + ' <b>drew with<\/b> ' + B : (f ? B : A) + ' <b>beat<\/b> ' + (f ? A : B)) + '<\/p><p><b>' + m.s.map(function (x) { return f ? x[1] + '–' + x[0] : x[0] + '–' + x[1]; }).join(' ') + '<\/b><\/p>' + (copy ? '' : '<button type="button" class="linkish" data-del="' + L.m.indexOf(m) + '">Remove<\/button>') + '<\/div>'; }).join('') : '';
+  }
+  /* ---------- adding a game ---------- */
+  function fill(g) {
+    var h = L.n.map(function (x, i) { return '<option value="' + i + '">' + esc(x) + '<\/option>'; }).join('');
+    [0, 1, 2, 3].forEach(function (k) { $('lg-p' + k).innerHTML = '<option value="">Pick<\/option>' + h; $('lg-p' + k).value = g ? g.p[k] : ''; });
+    [0, 1, 2].forEach(function (k) { [0, 1].forEach(function (j) { $('lg-s' + k + j).value = g && g.s[k] ? g.s[k][j] : ''; }); });
+    $('lg-b').innerHTML = '<option value="-1">Not sure<\/option>' + h; $('lg-b').value = -1; $('lg-d').value = g ? g.d : today(); $('lg-d').max = today(); $('lg-err').textContent = '';
+  }
+  // no name twice: picking someone already chosen swaps the two over
+  [0, 1, 2, 3].forEach(function (k) { $('lg-p' + k).addEventListener('focus', function () { this.dataset.was = this.value; }); $('lg-p' + k).addEventListener('change', function () { var t = this; [0, 1, 2, 3].forEach(function (j) { if (j !== k && t.value && $('lg-p' + j).value === t.value) $('lg-p' + j).value = t.dataset.was || ''; }); t.dataset.was = t.value; }); });
+  $('lg-form').onsubmit = function (e) {
+    e.preventDefault(); var p = [0, 1, 2, 3].map(function (k) { return $('lg-p' + k).value; }), s = [], bad = '';
+    [0, 1, 2].forEach(function (k) { var a = $('lg-s' + k + '0').value.trim(), b = $('lg-s' + k + '1').value.trim(); if (a === '' && b === '') return; if (!/^\d{1,2}$/.test(a) || !/^\d{1,2}$/.test(b) || +a > 40 || +b > 40) bad = 'Check set ' + (k + 1) + ': it needs a score for both pairs.'; else s.push([+a, +b]); });
+    if (p.some(function (x) { return x === ''; })) bad = 'Pick all four players.'; else if (new Set(p).size < 4) bad = 'Someone’s in there twice.'; else if (!bad && !s.length) bad = 'Put in at least one set.'; else if (!bad && !/^\d{4}-\d\d-\d\d$/.test($('lg-d').value)) bad = 'Pick the date you played.';
+    $('lg-err').textContent = bad; if (bad) return;
+    L.m.push({ d: $('lg-d').value, p: p.map(Number), s: s, b: +$('lg-b').value }); save(); draw(); $('lg-when').value = L.m[L.m.length - 1].d.slice(0, 7); draw(); fill(); $('lg-in').hidden = true; $('lg-top').scrollIntoView();
+  };
+  $('lg-view').onclick = function (e) { if (e.target.id === 'lg-avg') { L.a = !L.a; save(); draw(); } };
+  $('lg-list').onclick = function (e) { var b = e.target; if (b.dataset.del === undefined) return; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to remove it'; return; } L.m.splice(+b.dataset.del, 1); save(); draw(); };
+  $('lg-when').onchange = draw;
+  /* ---------- sharing ---------- */
+  function words() {
+    var ms = games(), T = LG.table(L.n.length, ms, L.a).filter(function (x) { return x.p; });
+    return '🎾 ' + L.t + (all ? '' : ', ' + MON[$('lg-when').value.slice(5) - 1]) + '\n' + (T.length ? T.map(function (x) { return x.place + '. ' + L.n[x.i] + ' ' + (L.a ? x.avg.toFixed(2) + ' a game' : x.pts); }).join('\n') : 'No games yet. Who’s in?') + '\n\nEvery game: ' + link();
+  }
+  var link = function () { return location.origin + location.pathname + '#l=' + pack(L); };
+  function put(b, t) { var was = b.textContent; navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Couldn’t copy'; }).then(function () { setTimeout(function () { b.textContent = was; }, 2000); }); }
+  $('lg-wa').onclick = function () { window.open('https://wa.me/?text=' + encodeURIComponent(words()), '_blank', 'noopener'); };
+  $('lg-link').onclick = function () { put(this, link()); };
+  $('lg-keep').onclick = function () { copy = false; history.replaceState(null, '', location.pathname); save(); draw(); fill(); };
+  $('lg-more').onclick = function () { var x = prompt('Who’s joining?'); if (!x || !x.trim()) return; x = x.trim().slice(0, 20); if (L.n.length < 20 && L.n.map(function (y) { return y.toLowerCase(); }).indexOf(x.toLowerCase()) < 0) { L.n.push(x); save(); draw(); fill(); } };
+  $('lg-new').onclick = function () { var b = this; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to delete this league'; setTimeout(function () { delete b.dataset.sure; b.textContent = 'Delete this league'; }, 4000); return; } L = null; try { localStorage.removeItem(KEY); } catch (e) { } location.href = location.pathname; };
+  $('lg-start').onsubmit = function (e) {
+    e.preventDefault(); var n = AM.names($('lg-names').value); $('lg-err0').textContent = n.length < 4 ? 'You need at least four names.' : n.length > 20 ? 'Twenty is the most.' : ''; if (n.length < 4 || n.length > 20) return;
+    L = { t: $('lg-name').value.trim().slice(0, 40) || 'Our padel league', n: n, m: [], a: false }; save(); draw(); arrived(); $('lg-top').scrollIntoView();
+  };
+  // a match that's just come off the scoreboard is filled in ready to add
+  function arrived() {
+    var g = null; if (L) fill(); try { g = JSON.parse(localStorage.getItem('ppai-game') || 'null'); } catch (e) { }
+    if (!g || !Array.isArray(g.n) || g.n.length !== 4 || copy) return;
+    if (!L) { $('lg-names').value = g.n.join('\n'); return; }
+    var low = L.n.map(function (x) { return x.toLowerCase(); }); g.n.forEach(function (x) { x = String(x).slice(0, 20); if (low.indexOf(x.toLowerCase()) < 0 && L.n.length < 20) { L.n.push(x); low.push(x.toLowerCase()); } });
+    fill({ p: g.n.map(function (x) { return low.indexOf(String(x).slice(0, 20).toLowerCase()); }), s: g.s, d: g.d }); try { localStorage.removeItem('ppai-game'); } catch (e) { }
+    $('lg-in').hidden = false; save(); $('lg-add').scrollIntoView();
+  }
+  function load() {
+    var h = /^#l=([\w-]+)$/.exec(location.hash); copy = false; L = null;
+    if (h && (L = open(h[1]))) copy = true; else try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) L = open(pack(s)); } catch (e) { L = null; }
+    draw(); if (!copy) arrived();
+  }
+  addEventListener('hashchange', load); load();
+})();
+</script></main>
+<footer><div class="wrap cols"><div><p class="fl">Padel<b>Price</b> AI</p><p>What padel really costs in the UK. No fake discounts, no countdown timers.</p><p>Sister site of <a href="https://golfpriceai.com">GolfPrice AI</a>.</p></div><nav aria-label="Prices"><h2>Prices</h2><a href="/rackets/">Racket prices</a><a href="/rackets/cork-padel/">Cork Padel rackets</a><a href="/rackets/davor/">Davor padel rackets</a><a href="/court-prices/">Court prices</a></nav><nav aria-label="Tools and guides"><h2>Tools and guides</h2><a href="/tools/scoreboard/">Scoreboard</a><a href="/tools/league/">Mini league</a><a href="/tools/americano/">Americano maker</a><a href="/tools/split/">Split the court</a><a href="/tools/racket-finder/">Racket finder</a><a href="/tools/cost-calculator/">Cost calculator</a><a href="/guides/">All padel guides</a><a href="/guides/first-kit/">What to buy first</a><a href="/guides/rules/">Rules in five minutes</a></nav><nav aria-label="About"><h2>About</h2><a href="/about/">About us</a><a href="/the-thursday-club/">The Thursday Club</a><a href="/how-we-track-prices/">How we track prices</a><a href="/how-we-make-money/">How we make money</a><a href="/privacy/">Privacy</a></nav></div></footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split the padel court: who owes what</title>
+<meta name="description" content="Put in what the court cost and who played. Get what everyone owes and a message for the group chat.">
+<link rel="canonical" href="https://padelpriceai.com/tools/split/">
+<meta property="og:title" content="Split the padel court: who owes what"><meta property="og:description" content="Put in what the court cost and who played. Get what everyone owes and a message for the group chat."><meta property="og:url" content="https://padelpriceai.com/tools/split/"><meta property="og:type" content="website"><meta property="og:site_name" content="PadelPrice AI"><meta property="og:image" content="https://padelpriceai.com/share/split.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=3ba2693a">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Split the padel court: who owes what", "url": "https://padelpriceai.com/tools/split/", "description": "Put in what the court cost and who played. Get what everyone owes and a message for the group chat."}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/" aria-label="PadelPrice AI home"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#1F4FB8"/><rect x="32" y="28" width="16" height="62" rx="4" fill="#fff"/><rect x="32" y="78" width="16" height="14" rx="3" fill="#D9F24A"/><circle cx="62" cy="50" r="24" fill="#fff"/><g fill="#1F4FB8"><circle cx="56" cy="42" r="3"/><circle cx="68" cy="42" r="3"/><circle cx="62" cy="52" r="3"/><circle cx="74" cy="53" r="3"/><circle cx="68" cy="62" r="3"/></g><circle cx="88" cy="88" r="11" fill="#D9F24A"/></svg><span>Padel<b>Price</b> AI</span></a><nav class="always" aria-label="Main"><a href="/rackets/">Rackets</a><a href="/court-prices/">Court prices</a><a href="/tools/" aria-current=page>Tools</a><a href="/guides/">Guides</a></nav><a class="find" href="/tools/racket-finder/">Find my racket</a></div></header>
+<main><section class="wrap"><h1>Split the court</h1><p class="lede" style="margin-top:10px">Put in what it cost and who played. We’ll do the sums and write the message. You just have to press send.</p>
+<div class="tool"><form id="sp"><label class="q" for="sp-total">What did it all cost?</label><input id="sp-total" inputmode="decimal" autocomplete="off"><p class="small" style="margin-top:6px">In pounds, for everything: the court, lights, balls and any rackets you hired.</p>
+<p class="q">Who played?</p><div class="sp-h small"><span>Name</span><span>Just theirs</span><span></span></div><div id="sp-rows"></div><button type="button" class="linkish" id="sp-add">Add someone</button><p class="small">“Just theirs” is for something only one person had, like a £2 racket. Leave it empty if everything’s shared.</p>
+<label class="q" for="sp-payer">Who paid?</label><select id="sp-payer"></select></form>
+<div class="answer" id="sp-side"><div id="sp-out" aria-live="polite"></div><div id="sp-acts"><label class="small" style="display:inline-flex;gap:8px;align-items:center;min-height:44px;margin-top:8px"><input type="checkbox" id="sp-joke"> Add a gentle nudge</label><div id="sp-msg"></div><div class="acts2" style="margin-top:0"><button type="button" class="btn ball" id="sp-wa">Send to WhatsApp</button><button type="button" class="btn alt" id="sp-copy">Copy it</button></div><p style="margin-top:8px"><button type="button" class="linkish" id="sp-again">New game, same people</button></p></div></div></div>
+<p class="small" style="margin-top:22px">The names stay on your phone. We don’t see them, and we don’t handle any money. <a href="/court-prices/">What do courts cost near you?</a></p></section><script>/* Split the court: everything in whole pence, so it always adds up. */
+var SP = (function () {
+  // people: [{n, x}] x = their own extra in pence (a hired racket, say). payer = index. Odd pennies go to the payer.
+  function share(total, people, payer) {
+    var n = people.length, own = people.reduce(function (a, p) { return a + p.x; }, 0), pot = total - own;
+    if (pot < 0) return null;
+    var each = Math.floor(pot / n), odd = pot - each * n;
+    return people.map(function (p, i) { return { n: p.n, x: p.x, pays: each + p.x + (i === payer ? odd : 0) }; });
+  }
+  function gbp(p) { return '£' + (p / 100).toFixed(2).replace(/\.00$/, ''); }
+  function message(o) {   // o: {rows, payer, paid[], when, what}
+    var owe = o.rows.filter(function (r, i) { return i !== o.payer && !o.paid[i]; }), all = owe.length && owe.every(function (r) { return r.pays === owe[0].pays; });
+    var to = o.rows[o.payer].n, head = '🎾 ' + (o.what || 'Padel') + (o.when ? ', ' + o.when : '') + '\n';
+    if (!owe.length) return head + 'All paid up. Thank you, everyone.';
+    return head + (all && owe.length > 1 ? gbp(owe[0].pays) + ' each to ' + to + ', please: ' + owe.map(function (r) { return r.n; }).join(', ') + '.' : 'To ' + to + ', please:\n' + owe.map(function (r) { return r.n + ' ' + gbp(r.pays) + (r.x ? ' (includes ' + gbp(r.x) + ' of extras)' : ''); }).join('\n')) + (o.joke ? '\n\n' + o.joke : '') + '\n\npadelpriceai.com/tools/split';
+  }
+  function pence(v) { v = String(v).replace(/[£,\s]/g, ''); return /^\d{0,5}(\.\d{0,2})?$/.test(v) && v !== '.' ? Math.round(+v * 100) || 0 : null; }
+  return { share: share, message: message, pence: pence, gbp: gbp };
+})();
+if (typeof module !== 'undefined') module.exports = SP;
+
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, KEY = 'ppai-split', esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var S = { total: '32', people: [{ n: '', x: '' }, { n: '', x: '' }, { n: '', x: '' }, { n: '', x: '' }], payer: 0, paid: [], joke: 0 };
+  try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && Array.isArray(s.people) && s.people.length > 1 && s.people.length < 17) S = { total: String(s.total || ''), people: s.people.map(function (p) { return { n: String(p.n || '').slice(0, 20), x: String(p.x || '') }; }), payer: Math.min(s.payer | 0, s.people.length - 1), paid: Array.isArray(s.paid) ? s.paid : [], joke: s.joke ? 1 : 0 }; } catch (e) { }
+  var JOKES = ['{n}, this means you.', '{n}, we both know you’ve got your phone on you.', 'Not naming names. {n}.', '{n}: pay up and we’ll stop calling it a loan.'];
+  var name = function (i) { return S.people[i].n.trim() || (i ? 'Player ' + (i + 1) : 'You'); };
+  function rows() {
+    $('sp-rows').innerHTML = S.people.map(function (p, i) { return '<div class="sp-p"><input aria-label="Name of player ' + (i + 1) + '" maxlength="20" data-n="' + i + '" value="' + esc(p.n) + '" placeholder="' + (i ? 'Player ' + (i + 1) : 'You') + '"><input aria-label="Extras for player ' + (i + 1) + ', in pounds" inputmode="decimal" data-x="' + i + '" value="' + esc(p.x) + '" placeholder="£0"><button type="button" data-del="' + i + '" aria-label="Remove player ' + (i + 1) + '"' + (S.people.length < 3 ? ' disabled' : '') + '>×<\/button><\/div>'; }).join('');
+    $('sp-add').hidden = S.people.length > 15;
+  }
+  function go() {
+    $('sp-payer').innerHTML = S.people.map(function (_, i) { return '<option value="' + i + '"' + (i === S.payer ? ' selected' : '') + '>' + esc(name(i)) + '<\/option>'; }).join('');
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
+    var t = SP.pence(S.total), xs = S.people.map(function (p) { return SP.pence(p.x); }), o = $('sp-out'), acts = $('sp-acts');
+    var bad = t === null || xs.indexOf(null) > -1 ? 'Amounts need to be numbers, like 32 or 7.50.' : !t ? 'Put in what the court cost.' : '', r = bad ? null : SP.share(t, S.people.map(function (p, i) { return { n: name(i), x: xs[i] }; }), S.payer);
+    if (!bad && !r) bad = 'The extras come to more than the total. The total should include them.';
+    acts.hidden = !!bad; if (bad) { o.innerHTML = '<p>' + bad + '<\/p>'; return; }
+    var owe = r.filter(function (_, i) { return i !== S.payer && !S.paid[i]; }), left = owe.reduce(function (a, x) { return a + x.pays; }, 0), big = Math.max.apply(null, r.map(function (x) { return x.pays; }));
+    o.innerHTML = '<p class="small">Still owed to ' + esc(name(S.payer)) + '<\/p><span class="big">' + SP.gbp(left) + '<\/span><div class="sp-list">' + r.map(function (x, i) { return '<div class="' + (S.paid[i] || i === S.payer ? 'ok' : '') + '"><p><span>' + esc(x.n) + '<\/span><b>' + SP.gbp(x.pays) + '<\/b><\/p><i style="width:' + Math.max(2, x.pays / big * 100) + '%"><\/i>' + (i === S.payer ? '<span class="small">Paid for the court<\/span>' : '<label><input type="checkbox" data-paid="' + i + '"' + (S.paid[i] ? ' checked' : '') + '> Paid up<\/label>') + '<\/div>'; }).join('') + '<\/div>';
+    var who = owe.length ? owe[owe.length - 1].n : '', most = owe.slice().sort(function (a, b) { return b.pays - a.pays; })[0];
+    if (most && most.pays > owe[0].pays) who = most.n;
+    if (owe.length === 1) who = owe[0].n;
+    var danny = owe.filter(function (x) { return /^danny$/i.test(x.n); })[0]; if (danny) who = danny.n;
+    $('sp-joke').checked = !!S.joke;
+    $('sp-msg').textContent = SP.message({ rows: r, payer: S.payer, paid: S.paid, joke: S.joke && who ? JOKES[(who.length + owe.length) % JOKES.length].replace('{n}', who) : '' });
+  }
+  $('sp-total').value = S.total;
+  $('sp').addEventListener('input', function (e) {
+    var d = e.target.dataset || {};
+    if (e.target.id === 'sp-total') S.total = e.target.value; else if (d.n !== undefined) S.people[+d.n].n = e.target.value; else if (d.x !== undefined) S.people[+d.x].x = e.target.value; else if (e.target.id === 'sp-payer') { S.payer = +e.target.value; S.paid[S.payer] = false; }
+    go();
+  });
+  $('sp').addEventListener('click', function (e) {
+    var k = e.target.dataset.del; if (k !== undefined && S.people.length > 2) { S.people.splice(+k, 1); S.paid.splice(+k, 1); S.payer = +k === S.payer ? 0 : S.payer > +k ? S.payer - 1 : S.payer; rows(); go(); }
+    if (e.target.id === 'sp-add') { S.people.push({ n: '', x: '' }); rows(); go(); document.querySelector('[data-n="' + (S.people.length - 1) + '"]').focus(); }
+  });
+  $('sp').addEventListener('submit', function (e) { e.preventDefault(); });
+  $('sp-side').addEventListener('change', function (e) { var k = e.target.dataset.paid; if (k !== undefined) S.paid[+k] = e.target.checked; else if (e.target.id === 'sp-joke') S.joke = e.target.checked ? 1 : 0; else return; go(); });
+  $('sp-wa').onclick = function () { window.open('https://wa.me/?text=' + encodeURIComponent($('sp-msg').textContent), '_blank', 'noopener'); };
+  $('sp-copy').onclick = function () { var b = this; navigator.clipboard.writeText($('sp-msg').textContent).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Couldn’t copy'; }).then(function () { setTimeout(function () { b.textContent = 'Copy it'; }, 2000); }); };
+  $('sp-again').onclick = function () { S.paid = []; go(); };
+  rows(); go();
+})();
+</script></main>
+<footer><div class="wrap cols"><div><p class="fl">Padel<b>Price</b> AI</p><p>What padel really costs in the UK. No fake discounts, no countdown timers.</p><p>Sister site of <a href="https://golfpriceai.com">GolfPrice AI</a>.</p></div><nav aria-label="Prices"><h2>Prices</h2><a href="/rackets/">Racket prices</a><a href="/rackets/cork-padel/">Cork Padel rackets</a><a href="/rackets/davor/">Davor padel rackets</a><a href="/court-prices/">Court prices</a></nav><nav aria-label="Tools and guides"><h2>Tools and guides</h2><a href="/tools/scoreboard/">Scoreboard</a><a href="/tools/league/">Mini league</a><a href="/tools/americano/">Americano maker</a><a href="/tools/split/">Split the court</a><a href="/tools/racket-finder/">Racket finder</a><a href="/tools/cost-calculator/">Cost calculator</a><a href="/guides/">All padel guides</a><a href="/guides/first-kit/">What to buy first</a><a href="/guides/rules/">Rules in five minutes</a></nav><nav aria-label="About"><h2>About</h2><a href="/about/">About us</a><a href="/the-thursday-club/">The Thursday Club</a><a href="/how-we-track-prices/">How we track prices</a><a href="/how-we-make-money/">How we make money</a><a href="/privacy/">Privacy</a></nav></div></footer>
+</body>
+</html>

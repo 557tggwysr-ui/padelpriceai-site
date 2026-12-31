@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Padel Americano maker: free schedule and scores</title>
+<meta name="description" content="Type in your players and get a fair padel Americano: who plays whom, live scores and the final table. Free, no sign-up.">
+<link rel="canonical" href="https://padelpriceai.com/tools/americano/">
+<meta property="og:title" content="Padel Americano maker: free schedule and scores"><meta property="og:description" content="Type in your players and get a fair padel Americano: who plays whom, live scores and the final table. Free, no sign-up."><meta property="og:url" content="https://padelpriceai.com/tools/americano/"><meta property="og:type" content="website"><meta property="og:site_name" content="PadelPrice AI"><meta property="og:image" content="https://padelpriceai.com/share/americano.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=3ba2693a">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Padel Americano maker: free schedule and scores", "url": "https://padelpriceai.com/tools/americano/", "description": "Type in your players and get a fair padel Americano: who plays whom, live scores and the final table. Free, no sign-up."}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/" aria-label="PadelPrice AI home"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#1F4FB8"/><rect x="32" y="28" width="16" height="62" rx="4" fill="#fff"/><rect x="32" y="78" width="16" height="14" rx="3" fill="#D9F24A"/><circle cx="62" cy="50" r="24" fill="#fff"/><g fill="#1F4FB8"><circle cx="56" cy="42" r="3"/><circle cx="68" cy="42" r="3"/><circle cx="62" cy="52" r="3"/><circle cx="74" cy="53" r="3"/><circle cx="68" cy="62" r="3"/></g><circle cx="88" cy="88" r="11" fill="#D9F24A"/></svg><span>Padel<b>Price</b> AI</span></a><nav class="always" aria-label="Main"><a href="/rackets/">Rackets</a><a href="/court-prices/">Court prices</a><a href="/tools/" aria-current=page>Tools</a><a href="/guides/">Guides</a></nav><a class="find" href="/tools/racket-finder/">Find my racket</a></div></header>
+<main><section class="wrap"><h1>Padel Americano maker</h1><p class="lede" style="margin-top:10px">Type in who’s playing. You’ll get a fair schedule, and a table that keeps itself. Free, with nothing to sign up for.</p>
+<div id="am-set"><form id="am-form" class="tool am-set"><div><label class="q" for="am-names">Who’s playing?</label><textarea id="am-names" placeholder="Danny&#10;Jess&#10;Rob&#10;Claire" autocomplete="off" spellcheck="false"></textarea><p id="am-count" class="small" aria-live="polite"></p></div>
+<div><div class="num"><label for="am-courts">Courts</label><select id="am-courts"><option>1</option></select></div><div class="num"><label for="am-points">Points in each match</label><select id="am-points"><option value="16">16, quick</option><option value="24" selected>24, usual</option><option value="32">32, longer</option></select></div><div class="num"><label for="am-rounds">Rounds</label><select id="am-rounds"><option value="3">3</option></select></div>
+<fieldset style="margin-top:18px"><legend>How should we mix people?</legend><div class="pick"><label><input type="radio" name="am-f" value="a" checked><span>Americano: play with everyone</span></label><label><input type="radio" name="am-f" value="m"><span>Mexicano: closer matches</span></label></div></fieldset><p id="am-time" class="small"></p><button class="btn" id="am-go" type="submit" disabled>Make the schedule</button></div></form></div>
+<div id="am-play" hidden style="margin-top:22px"><div id="am-note" hidden><p>This is a copy someone sent you. To carry on scoring here, keep it on this phone.</p><button type="button" class="btn" id="am-keep" style="margin-top:10px">Keep it on this phone</button></div>
+<div class="tabs" role="group" aria-label="Show"><button type="button" data-tab="now" aria-pressed="true">This round</button><button type="button" data-tab="table" aria-pressed="false">Table</button><button type="button" data-tab="all" aria-pressed="false">All rounds</button></div><div id="am-view" aria-live="polite"></div>
+<div class="acts2"><button type="button" class="btn ball" id="am-wa">Send to WhatsApp</button><button type="button" class="btn alt" id="am-copy">Copy as text</button><button type="button" class="btn alt" id="am-link">Copy a link</button></div><p><button type="button" class="linkish" id="am-new">Start again</button></p></div></section>
+<section class="wrap read" style="margin-inline:auto"><h2>How it works</h2><p>You play doubles but score for yourself, with a new partner each round. <a href="/guides/how-americano-works/">Americano and Mexicano, explained</a>.</p><h2>Is it fair?</h2><p>If everyone’s on court, you partner each person exactly once. If some have to rest, nobody plays more than one game more than anyone else, and until it’s level the table goes by your average.</p><h2>Where does it go?</h2><p>It’s saved on your phone and nowhere else. If you send a link, the names and scores travel inside the link itself, so only send it to people you’re happy to share them with.</p></section><script>/* The Americano maker. The sums first (tested by tests/test_americano.js), then the page. */
+var AM = (function () {
+  function rng(seed) { var s = seed >>> 0 || 1; return function () { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return (s >>> 0) / 4294967296; }; }
+  function shuffle(a, r) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var key = function (a, b) { return a < b ? a + '-' + b : b + '-' + a; };
+  // how often each two people have been partners, and opponents, and how many games each has played
+  function tally(n, rounds) {
+    var t = { p: {}, o: {}, g: [], last: [] };
+    for (var i = 0; i < n; i++) { t.g[i] = 0; t.last[i] = -1; }
+    rounds.forEach(function (r, k) {
+      r.m.forEach(function (m) {
+        [[0, 1], [2, 3]].forEach(function (x) { var q = key(m[x[0]], m[x[1]]); t.p[q] = (t.p[q] || 0) + 1; });
+        [[0, 2], [0, 3], [1, 2], [1, 3]].forEach(function (x) { var q = key(m[x[0]], m[x[1]]); t.o[q] = (t.o[q] || 0) + 1; });
+        m.forEach(function (i) { t.g[i]++; });
+      });
+      r.sit.forEach(function (i) { t.last[i] = k; });
+    });
+    return t;
+  }
+  // who plays: fewest games first, then whoever sat out most recently, so nobody rests twice running if it can be helped
+  function choose(n, courts, t, r) {
+    var ids = shuffle(Array.from({ length: n }, function (_, i) { return i; }), r);
+    ids.sort(function (a, b) { return t.g[a] - t.g[b] || t.last[b] - t.last[a]; });
+    return { on: ids.slice(0, courts * 4), sit: ids.slice(courts * 4).sort(function (a, b) { return a - b; }) };
+  }
+  function cost(ms, t) {
+    var c = 0;
+    ms.forEach(function (m) {
+      [[0, 1], [2, 3]].forEach(function (x) { var k = t.p[key(m[x[0]], m[x[1]])] || 0; c += k * k * 60 + k * 40; });
+      [[0, 2], [0, 3], [1, 2], [1, 3]].forEach(function (x) { var k = t.o[key(m[x[0]], m[x[1]])] || 0; c += k * k * 3 + k; });
+    });
+    return c;
+  }
+  var chunk = function (a) { var o = []; for (var i = 0; i < a.length; i += 4) o.push(a.slice(i, i + 4)); return o; };
+  // start from a shuffle and keep any swap of two people that makes the round fairer
+  function arrange(on, t, r, tries) {
+    var best = null, bc = Infinity;
+    for (var k = 0; k < tries && bc > 0; k++) {
+      var a = shuffle(on, r), c = cost(chunk(a), t), better = true;
+      while (better) {
+        better = false;
+        for (var i = 0; i < a.length; i++) for (var j = i + 1; j < a.length; j++) {
+          var x = a[i]; a[i] = a[j]; a[j] = x; var d = cost(chunk(a), t);
+          if (d < c) { c = d; better = true; } else { x = a[i]; a[i] = a[j]; a[j] = x; }
+        }
+      }
+      if (c < bc) { bc = c; best = chunk(a); }
+    }
+    return best;
+  }
+  // everyone partners everyone exactly once: the circle method makes the pairs, then pairs are matched to spread opponents
+  function circle(n, r) {
+    var ids = shuffle(Array.from({ length: n }, function (_, i) { return i; }), r), out = [], ring = ids.slice(1);
+    for (var k = 0; k < n - 1; k++) {
+      var a = [ids[0]].concat(ring), pairs = [];
+      for (var i = 0; i < n / 2; i++) pairs.push([a[i], a[n - 1 - i]]);
+      out.push(pairs); ring.unshift(ring.pop());
+    }
+    return out;
+  }
+  function pairUp(pairs, t, r, tries) {
+    var best = null, bc = Infinity, val = function (l) { var c = 0; for (var i = 0; i < l.length; i += 2) [[0, 0], [0, 1], [1, 0], [1, 1]].forEach(function (x) { var k = t.o[key(l[i][x[0]], l[i + 1][x[1]])] || 0; c += k * k * 3 + k; }); return c; };
+    for (var k = 0; k < tries && bc > 0; k++) {
+      var l = shuffle(pairs, r), c = val(l), better = true;
+      while (better) { better = false; for (var i = 0; i < l.length; i++) for (var j = i + 1; j < l.length; j++) { var x = l[i]; l[i] = l[j]; l[j] = x; var d = val(l); if (d < c) { c = d; better = true; } else { x = l[i]; l[i] = l[j]; l[j] = x; } } }
+      if (c < bc) { bc = c; best = l.slice(); }
+    }
+    var ms = []; for (var q = 0; q < best.length; q += 2) ms.push(best[q].concat(best[q + 1])); return ms;
+  }
+  function americano(n, courts, count, seed) {
+    var r = rng(seed), rounds = [], full = courts * 4 === n, ring = [];
+    for (var k = 0; k < count; k++) {
+      var t = tally(n, rounds), m, sit = [];
+      if (full) { if (!ring.length) ring = circle(n, r); m = pairUp(ring.shift(), t, r, 30); }
+      else { var c = choose(n, courts, t, r); sit = c.sit; m = arrange(c.on, t, r, 24); }
+      rounds.push({ m: m, sit: sit, s: m.map(function () { return null; }) });
+    }
+    return rounds;
+  }
+  // Mexicano: the next round comes from the table. First and fourth play second and third, and so on down.
+  function mexicano(n, courts, rounds, total, seed) {
+    var r = rng(seed + rounds.length * 7919), t = tally(n, rounds), c = choose(n, courts, t, r), rank = {};
+    table(n, rounds, total).forEach(function (x, i) { rank[x.i] = i; });
+    var on = rounds.length ? c.on.slice().sort(function (a, b) { return rank[a] - rank[b]; }) : c.on;
+    var m = chunk(on).map(function (g) { return [g[0], g[3], g[1], g[2]]; });
+    return { m: m, sit: c.sit, s: m.map(function () { return null; }) };
+  }
+  // the table. If people have played different numbers of games it ranks by average, so a rest never costs you.
+  function table(n, rounds, total) {
+    var a = Array.from({ length: n }, function (_, i) { return { i: i, g: 0, pts: 0, w: 0, diff: 0 }; });
+    rounds.forEach(function (r) { r.m.forEach(function (m, k) {
+      if (r.s[k] === null) return;
+      m.forEach(function (i, q) { var mine = q < 2 ? r.s[k] : total - r.s[k], p = a[i]; p.g++; p.pts += mine; p.diff += 2 * mine - total; if (2 * mine > total) p.w++; });
+    }); });
+    var games = a.map(function (x) { return x.g; }), even = Math.max.apply(null, games) === Math.min.apply(null, games);
+    a.forEach(function (x) { x.avg = x.g ? x.pts / x.g : 0; x.even = even; });
+    a.sort(function (x, y) { return (even ? y.pts - x.pts : y.avg - x.avg) || y.w / (y.g || 1) - x.w / (x.g || 1) || y.diff - x.diff || x.i - y.i; });
+    a.forEach(function (x, k) { var b = a[k - 1]; x.place = b && b.w === x.w && b.g === x.g && b.pts === x.pts && b.diff === x.diff ? b.place : k + 1; });
+    return a;
+  }
+  function names(text) {
+    var seen = {}, out = [];
+    text.split(/[\n,;]+/).forEach(function (x) {
+      x = x.replace(/^\s*\d+[.)]\s*/, '').replace(/\s+/g, ' ').trim().slice(0, 20); if (!x) return;
+      var k = x.toLowerCase(); seen[k] = (seen[k] || 0) + 1; out.push(seen[k] > 1 ? x + ' ' + seen[k] : x);
+    });
+    return out;
+  }
+  return { americano: americano, mexicano: mexicano, table: table, tally: tally, names: names };
+})();
+if (typeof module !== 'undefined') module.exports = AM;
+
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, KEY = 'ppai-americano', G = null, copy = false, tab = 'now';
+  var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var save = function () { if (copy) return; try { localStorage.setItem(KEY, JSON.stringify(G)); } catch (e) { } };
+  var pack = function (g) { return btoa(unescape(encodeURIComponent(JSON.stringify([g.n, g.c, g.p, g.f, g.seed, g.t, g.r.map(function (r) { return [r.m, r.sit, r.s]; })])))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  var int = function (v, a, b) { return Number.isInteger(v) && v >= a && v <= b; };
+  // a link from someone else is checked piece by piece before anything is drawn
+  function open(s) {
+    try {
+      var a = JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))))), N = a[0].length;
+      if (!int(N, 4, 24) || !a[0].every(function (x) { return typeof x === 'string' && x.length < 25; }) || !int(a[1], 1, 6) || !int(a[2], 4, 64) || ['a', 'm'].indexOf(a[3]) < 0 || !int(a[5], 1, 48) || !Array.isArray(a[6]) || a[6].length > 48) return null;
+      var r = a[6].map(function (x) {
+        if (!x[0].every(function (m) { return m.length === 4 && m.every(function (i) { return int(i, 0, N - 1); }); }) || !x[1].every(function (i) { return int(i, 0, N - 1); }) || x[2].length !== x[0].length || !x[2].every(function (v) { return v === null || int(v, 0, a[2]); })) throw 0;
+        return { m: x[0], sit: x[1], s: x[2] };
+      });
+      return { n: a[0], c: a[1], p: a[2], f: a[3], seed: a[4] | 0, t: a[5], r: r };
+    } catch (e) { return null; }
+  }
+  var done = function (r) { return r.s.every(function (x) { return x !== null; }); };
+  var now = function () { for (var i = 0; i < G.r.length; i++) if (!done(G.r[i])) return i; return G.r.length - 1; };
+  var over = function () { return G.r.length >= G.t && G.r.every(done); };
+  var nm = function (i) { return G.n[i]; };
+
+  /* ---------- setting up ---------- */
+  var mins = { 16: 10, 24: 15, 32: 20 };
+  function setup() {
+    var l = AM.names($('am-names').value), n = l.length, max = Math.floor(n / 4), c = $('am-courts'), was = +c.value || 9, f = document.querySelector('[name=am-f]:checked').value;
+    $('am-count').textContent = n < 4 ? (n ? n + (n === 1 ? ' player' : ' players') + ' so far. You need at least four.' : 'You need at least four players.') : n > 24 ? n + ' players. That’s too many for one Americano: 24 is the most.' : n + ' players' + (n % 4 ? '. On ' + max + (max === 1 ? ' court' : ' courts') + ', ' + (n - max * 4) + ' will rest each round, taking turns.' : '.');
+    var good = n >= 4 && n <= 24; $('am-go').disabled = !good; if (!good) return;
+    var pick = Math.min(was, max);
+    c.innerHTML = Array.from({ length: max }, function (_, i) { return '<option' + (i + 1 === pick ? ' selected' : '') + '>' + (i + 1) + '<\/option>'; }).join('');
+    var full = pick * 4 === n, best = f === 'a' && full ? n - 1 : Math.min(Math.max(n - 1, 5), 8), R = $('am-rounds'), cur = R.dataset.mine ? +R.value : best, top = Math.max(best, 16);
+    R.innerHTML = Array.from({ length: top - 2 }, function (_, i) { var k = i + 3; return '<option value="' + k + '"' + (k === Math.min(cur, top) ? ' selected' : '') + '>' + k + '<\/option>'; }).join('');
+    var t = +R.value * mins[$('am-points').value], h = Math.floor(t / 60), m = t % 60;
+    $('am-time').textContent = 'About ' + (h ? h + (h === 1 ? ' hour' : ' hours') : '') + (h && m ? ' ' : '') + (m ? m + ' minutes' : '') + ', allowing ' + mins[$('am-points').value] + ' minutes a round.' + (f === 'a' && full && +R.value === n - 1 ? ' Everyone partners everyone once.' : '');
+  }
+  function start() {
+    var l = AM.names($('am-names').value), c = +$('am-courts').value, f = document.querySelector('[name=am-f]:checked').value, t = +$('am-rounds').value, seed = Math.floor(Math.random() * 2147483646) + 1;
+    G = { n: l, c: c, p: +$('am-points').value, f: f, seed: seed, t: t, r: f === 'a' ? AM.americano(l.length, c, t, seed) : [] };
+    if (f === 'm') G.r.push(AM.mexicano(l.length, c, G.r, G.p, seed));
+    copy = false; tab = 'now'; save(); draw(); $('am-play').scrollIntoView();
+  }
+
+  /* ---------- playing ---------- */
+  function round(k) {
+    var r = G.r[k];
+    return '<div class="am-r"><h3>Round ' + (k + 1) + ' of ' + G.t + '<\/h3>' + r.m.map(function (m, q) {
+      var a = r.s[q], b = a === null ? '' : G.p - a, id = k + '-' + q, box = function (side, v, who) { return '<input type="number" inputmode="numeric" min="0" max="' + G.p + '" data-k="' + k + '" data-q="' + q + '" data-side="' + side + '" id="am-' + id + '-' + side + '" value="' + (v === null ? '' : v) + '" aria-label="Points for ' + who + '"' + (copy ? ' disabled' : '') + '>'; };
+      var A = esc(nm(m[0])) + ' and ' + esc(nm(m[1])), B = esc(nm(m[2])) + ' and ' + esc(nm(m[3]));
+      return '<div class="am-m">' + (G.c > 1 ? '<span class="small">Court ' + (q + 1) + '<\/span>' : '') + '<div class="am-t"><span>' + A + '<\/span>' + box(0, a, A) + '<\/div><div class="am-t"><span>' + B + '<\/span>' + box(1, b, B) + '<\/div><\/div>';
+    }).join('') + (r.sit.length ? '<p class="small">Resting: ' + r.sit.map(function (i) { return esc(nm(i)); }).join(', ') + '<\/p>' : '') + '<\/div>';
+  }
+  function tableHtml() {
+    var T = AM.table(G.n.length, G.r, G.p), even = T[0].even, some = T.some(function (x) { return x.g; });
+    if (!some) return '<p>The table fills in once you’ve put a score in.<\/p>';
+    return '<div class="tbl"><table class="am-tab"><thead><tr><th><\/th><th>Player<\/th><th>Games<\/th><th>Won<\/th>' + (even ? '' : '<th>Average<\/th>') + '<th>Points<\/th><\/tr><\/thead><tbody>' + T.map(function (x) { return '<tr' + (x.place === 1 && over() ? ' class="win"' : '') + '><td>' + x.place + '<\/td><td><b>' + esc(nm(x.i)) + '<\/b><\/td><td>' + x.g + '<\/td><td>' + x.w + '<\/td>' + (even ? '' : '<td>' + x.avg.toFixed(1) + '<\/td>') + '<td><b>' + x.pts + '<\/b><\/td><\/tr>'; }).join('') + '<\/tbody><\/table><\/div>' + (even ? '' : '<p class="small">In order of average points a game, because not everyone has played the same number yet.<\/p>');
+  }
+  function winner() {
+    if (!over()) return '';
+    var w = AM.table(G.n.length, G.r, G.p).filter(function (x) { return x.place === 1; }).map(function (x) { return esc(nm(x.i)); });
+    return '<div class="am-win"><b>' + w.join(' and ') + (w.length > 1 ? ' share it!' : ' wins!') + '<\/b><span>Same time Thursday?<\/span><\/div>';
+  }
+  function draw() {
+    $('am-set').hidden = !!G; $('am-play').hidden = !G; if (!G) return;
+    var k = now();
+    $('am-note').hidden = !copy;
+    document.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tab === tab); });
+    $('am-view').innerHTML = winner() + (tab === 'table' ? tableHtml() : tab === 'all' ? G.r.map(function (_, i) { return round(i); }).join('') : round(k) + (!copy && !over() ? '<p class="small">Put in one score and the other fills itself in. Every match adds up to ' + G.p + '.<\/p>' : '') + (k ? '<p><button type="button" class="btn alt" id="am-back">Fix an earlier score<\/button><\/p>' : ''));
+  }
+  $('am-view').addEventListener('click', function (e) { if (e.target.id === 'am-back') { tab = 'all'; draw(); } });
+  $('am-view').addEventListener('change', function (e) {
+    var i = e.target; if (!i.dataset || i.dataset.k === undefined || copy) return;
+    var k = +i.dataset.k, q = +i.dataset.q, raw = i.value.trim(), v = raw === '' ? null : Math.min(G.p, Math.max(0, Math.round(+raw) || 0)), was = done(G.r[k]);
+    G.r[k].s[q] = v === null ? null : i.dataset.side === '0' ? v : G.p - v;
+    // a changed Mexicano score changes who should play whom, so rounds nobody has scored yet are drawn again
+    if (G.f === 'm') {
+      while (G.r.length > k + 1 && G.r[G.r.length - 1].s.every(function (x) { return x === null; })) G.r.pop();
+      if (G.r.length < G.t && G.r.every(done)) G.r.push(AM.mexicano(G.n.length, G.c, G.r, G.p, G.seed));
+    }
+    save();
+    if (done(G.r[k]) !== was || tab !== 'now') { var keep = tab === 'all' ? i.id : ''; draw(); if (keep && $(keep)) $(keep).focus(); }
+    else { var other = $('am-' + k + '-' + q + '-' + (1 - i.dataset.side)); i.value = v === null ? '' : v; if (other) other.value = v === null ? '' : G.p - v; }
+  });
+  document.querySelectorAll('[data-tab]').forEach(function (b) { b.onclick = function () { tab = b.dataset.tab; draw(); }; });
+
+  /* ---------- sharing ---------- */
+  function words() {
+    var P = 'padelpriceai.com/tools/americano', any = G.r.some(function (r) { return r.s.some(function (x) { return x !== null; }); });
+    if (any) {
+      var T = AM.table(G.n.length, G.r, G.p);
+      return '🎾 ' + (over() ? 'Final table' : 'The table so far') + '\n' + T.map(function (x) { return x.place + '. ' + nm(x.i) + ' ' + (T[0].even ? x.pts : x.avg.toFixed(1) + ' a game'); }).join('\n') + (over() ? '\n\nSame time Thursday?' : '') + '\n' + P;
+    }
+    return '🎾 Who’s playing who\n' + G.r.map(function (r, k) { return '\nRound ' + (k + 1) + '\n' + r.m.map(function (m, q) { return (G.c > 1 ? 'Court ' + (q + 1) + ': ' : '') + nm(m[0]) + ' & ' + nm(m[1]) + ' v ' + nm(m[2]) + ' & ' + nm(m[3]); }).join('\n') + (r.sit.length ? '\nResting: ' + r.sit.map(nm).join(', ') : ''); }).join('\n') + '\n\n' + P;
+  }
+  function put(b, t) { var was = b.textContent; navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Couldn’t copy'; }).then(function () { setTimeout(function () { b.textContent = was; }, 2000); }); }
+  $('am-wa').onclick = function () { window.open('https://wa.me/?text=' + encodeURIComponent(words()), '_blank', 'noopener'); };
+  $('am-copy').onclick = function () { put(this, words()); };
+  $('am-link').onclick = function () { put(this, location.origin + location.pathname + '#g=' + pack(G)); };
+  $('am-new').onclick = function () {
+    if (this.dataset.sure || copy || over()) { $('am-names').value = G.n.join('\n'); G = null; try { if (!copy) localStorage.removeItem(KEY); } catch (e) { } copy = false; history.replaceState(null, '', location.pathname); delete this.dataset.sure; this.textContent = 'Start again'; setup(); draw(); return; }
+    var b = this; b.dataset.sure = 1; b.textContent = 'Tap again to clear the scores'; setTimeout(function () { delete b.dataset.sure; b.textContent = 'Start again'; }, 4000);
+  };
+  $('am-keep').onclick = function () { copy = false; history.replaceState(null, '', location.pathname); save(); draw(); };
+
+  ['am-names', 'am-courts', 'am-points'].forEach(function (i) { $(i).addEventListener('input', setup); });
+  $('am-names').addEventListener('input', function () { $('am-courts').value = 9; delete $('am-rounds').dataset.mine; setup(); });
+  $('am-rounds').addEventListener('input', function () { this.dataset.mine = 1; setup(); });
+  document.querySelectorAll('[name=am-f]').forEach(function (r) { r.addEventListener('change', function () { delete $('am-rounds').dataset.mine; setup(); }); });
+  $('am-form').addEventListener('submit', function (e) { e.preventDefault(); start(); });
+  function load() {
+    var h = /^#g=([\w-]+)$/.exec(location.hash);
+    if (h && (G = open(h[1]))) copy = true;
+    else try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) { copy = false; G = open(pack(s)); } } catch (e) { G = null; }
+    setup(); draw();
+  }
+  addEventListener('hashchange', load); load();
+})();
+</script></main>
+<footer><div class="wrap cols"><div><p class="fl">Padel<b>Price</b> AI</p><p>What padel really costs in the UK. No fake discounts, no countdown timers.</p><p>Sister site of <a href="https://golfpriceai.com">GolfPrice AI</a>.</p></div><nav aria-label="Prices"><h2>Prices</h2><a href="/rackets/">Racket prices</a><a href="/rackets/cork-padel/">Cork Padel rackets</a><a href="/rackets/davor/">Davor padel rackets</a><a href="/court-prices/">Court prices</a></nav><nav aria-label="Tools and guides"><h2>Tools and guides</h2><a href="/tools/scoreboard/">Scoreboard</a><a href="/tools/league/">Mini league</a><a href="/tools/americano/">Americano maker</a><a href="/tools/split/">Split the court</a><a href="/tools/racket-finder/">Racket finder</a><a href="/tools/cost-calculator/">Cost calculator</a><a href="/guides/">All padel guides</a><a href="/guides/first-kit/">What to buy first</a><a href="/guides/rules/">Rules in five minutes</a></nav><nav aria-label="About"><h2>About</h2><a href="/about/">About us</a><a href="/the-thursday-club/">The Thursday Club</a><a href="/how-we-track-prices/">How we track prices</a><a href="/how-we-make-money/">How we make money</a><a href="/privacy/">Privacy</a></nav></div></footer>
+</body>
+</html>

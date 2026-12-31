@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Padel scoreboard: free online, no app needed</title>
+<meta name="description" content="Tap who won the point. It knows golden point, Star Point, tie-breaks, who’s serving and when to change ends. Free, no app.">
+<link rel="canonical" href="https://padelpriceai.com/tools/scoreboard/">
+<meta property="og:title" content="Padel scoreboard: free online, no app needed"><meta property="og:description" content="Tap who won the point. It knows golden point, Star Point, tie-breaks, who’s serving and when to change ends. Free, no app."><meta property="og:url" content="https://padelpriceai.com/tools/scoreboard/"><meta property="og:type" content="website"><meta property="og:site_name" content="PadelPrice AI"><meta property="og:image" content="https://padelpriceai.com/share/scoreboard.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=3ba2693a">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Padel scoreboard: free online, no app needed", "url": "https://padelpriceai.com/tools/scoreboard/", "description": "Tap who won the point. It knows golden point, Star Point, tie-breaks, who’s serving and when to change ends. Free, no app."}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/" aria-label="PadelPrice AI home"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#1F4FB8"/><rect x="32" y="28" width="16" height="62" rx="4" fill="#fff"/><rect x="32" y="78" width="16" height="14" rx="3" fill="#D9F24A"/><circle cx="62" cy="50" r="24" fill="#fff"/><g fill="#1F4FB8"><circle cx="56" cy="42" r="3"/><circle cx="68" cy="42" r="3"/><circle cx="62" cy="52" r="3"/><circle cx="74" cy="53" r="3"/><circle cx="68" cy="62" r="3"/></g><circle cx="88" cy="88" r="11" fill="#D9F24A"/></svg><span>Padel<b>Price</b> AI</span></a><nav class="always" aria-label="Main"><a href="/rackets/">Rackets</a><a href="/court-prices/">Court prices</a><a href="/tools/" aria-current=page>Tools</a><a href="/guides/">Guides</a></nav><a class="find" href="/tools/racket-finder/">Find my racket</a></div></header>
+<main><section class="wrap"><h1>Padel scoreboard</h1><p class="lede" style="margin-top:10px">Tap whoever won the point. It does the rest: deuce, tie-breaks, who’s serving and when to change ends.</p>
+<form id="sc-form" class="tool" style="margin-top:22px"><div id="sc-set"><p style="font-weight:700;margin-bottom:10px">Who’s playing?</p><div class="sc-n"><div><b>One pair</b><input id="sc-n0" aria-label="First pair, first player" placeholder="Jess" maxlength="16" autocomplete="off"><input id="sc-n1" aria-label="First pair, second player" placeholder="Rob" maxlength="16" autocomplete="off"></div><div><b>The other</b><input id="sc-n2" aria-label="Second pair, first player" placeholder="Danny" maxlength="16" autocomplete="off"><input id="sc-n3" aria-label="Second pair, second player" placeholder="Claire" maxlength="16" autocomplete="off"></div></div>
+<fieldset style="margin-top:20px"><legend>Who serves first?</legend><div class="pick"><label><input type="radio" name="sc-f" value="0" checked><span>One pair</span></label><label><input type="radio" name="sc-f" value="1"><span>The other</span></label></div></fieldset>
+<fieldset style="margin-top:20px"><legend>What happens at 40–40?</legend><div class="pick"><label><input type="radio" name="sc-d" value="gold" checked><span>Golden point</span></label><label><input type="radio" name="sc-d" value="star"><span>Star Point</span></label><label><input type="radio" name="sc-d" value="adv"><span>Advantage</span></label></div></fieldset>
+<fieldset style="margin-top:20px"><legend>How long is the match?</legend><div class="pick"><label><input type="radio" name="sc-l" value="stb" checked><span>Two sets, then a tie-break to ten</span></label><label><input type="radio" name="sc-l" value="set"><span>Best of three sets</span></label><label><input type="radio" name="sc-l" value="one"><span>One set</span></label></div></fieldset>
+<button class="btn" type="submit" style="width:100%;margin-top:20px">Start the match</button></div></form>
+<div id="sc-play" hidden style="margin-top:22px"><p id="sc-say" aria-live="polite"></p><div class="sb"><button type="button" id="sc-0"></button><button type="button" id="sc-1"></button></div>
+<div class="acts2"><button type="button" class="btn alt" id="sc-undo">Undo last point</button><span id="sc-end"><button type="button" class="btn alt" id="sc-stop">Out of time? Finish here</button></span></div>
+<div id="sc-done" hidden class="acts2"><button type="button" class="btn" id="sc-league">Add it to my mini league</button><button type="button" class="btn ball" id="sc-wa">Send to WhatsApp</button><button type="button" class="btn alt" id="sc-copy">Copy it</button></div>
+<p><button type="button" class="linkish" id="sc-new">New match</button></p></div></section>
+<section class="wrap read" style="margin-inline:auto"><h2>Golden point, Star Point or advantage?</h2><p><b>Golden point:</b> at 40–40, the next point wins the game. Quick, and there’s no arguing with it.</p><p><b>Star Point:</b> new for 2026. You play advantage as usual, but the third deuce is settled by one point.</p><p><b>Advantage:</b> the tennis way. Two clear points, however long it takes.</p><h2>Will my phone go to sleep?</h2><p>Most phones will keep the screen on while a match is running. If yours doesn’t, the score’s still there when you come back.</p><p>Play every week? <a href="/tools/league/">Keep a mini league</a>.</p><p class="small">Checked against: <a href="https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf">FIP Rules of Padel, 2026</a>.</p></section><script>// Padel scoring, worked out fresh from the list of points every time, so undo is just taking the last one off.
+// deuce: 'gold' (one point decides), 'adv' (advantage), 'star' (advantage twice, then one point decides).
+// last: 'set' (a full third set) or 'stb' (a tie-break to ten). best: 1 or 3 sets.
+var SC = (function () {
+  var N = ['0', '15', '30', '40'];
+  function play(o, pts) {
+    var s = { sets: [], g: [0, 0], p: [0, 0], won: [0, 0], games: 0, over: false, win: null, ends: false, tb: false, stb: false, note: '' }, need = o.best === 1 ? 1 : 2, i;
+    function set(w, a, b, t) { var x = [a, b]; if (t) x.tb = t; s.sets.push(x); s.won[w]++; s.g = [0, 0]; if (s.won[w] === need) { s.over = true; s.win = w; } }
+    function kind() { s.stb = !s.over && o.last === 'stb' && o.best === 3 && s.won[0] === 1 && s.won[1] === 1; s.tb = !s.over && !s.stb && s.g[0] === 6 && s.g[1] === 6; }
+    kind();
+    for (i = 0; i < pts.length && !s.over; i++) {
+      var w = pts[i] === 'b' ? 1 : 0, l = 1 - w; s.ends = false; s.p[w]++;
+      if (s.tb || s.stb) {
+        var to = s.stb ? 10 : 7, sum = s.p[0] + s.p[1];
+        if (s.p[w] >= to && s.p[w] - s.p[l] >= 2) {
+          var t = s.p.slice(); s.p = [0, 0]; s.games++;
+          if (s.stb) set(w, t[0], t[1]); else set(w, w ? 6 : 7, w ? 7 : 6, t);
+          s.ends = !s.over;
+        } else s.ends = sum % 6 === 0;
+      } else {
+        // deuces so far: 40-40 is the first, and each time an advantage is lost it's another
+        var hi = Math.max(s.p[0], s.p[1]), lo = Math.min(s.p[0], s.p[1]), one = o.deuce === 'gold' ? lo >= 3 : o.deuce === 'star' ? lo >= 5 : false;
+        if (s.p[w] >= 4 && (s.p[w] - s.p[l] >= 2 || (one && hi > lo))) {
+          s.p = [0, 0]; s.g[w]++; s.games++;
+          var a = s.g[0], b = s.g[1];
+          s.ends = (a + b) % 2 === 1;
+          if (s.g[w] >= 6 && s.g[w] - s.g[l] >= 2) { set(w, a, b); s.ends = !s.over && (a + b) % 2 === 1; }
+        }
+      }
+      kind();
+    }
+    s.show = show(o, s); s.serve = s.over ? null : (s.games + (s.tb || s.stb ? Math.floor((s.p[0] + s.p[1] + 1) / 2) : 0)) % 4;
+    s.side = s.over ? '' : (s.p[0] + s.p[1]) % 2 ? 'left' : 'right';
+    return s;
+  }
+  function show(o, s) {
+    var a = s.p[0], b = s.p[1];
+    if (s.tb || s.stb) { s.note = s.stb ? 'First to ten, two clear' : 'Tie-break: first to seven, two clear'; return [String(a), String(b)]; }
+    if (a >= 3 && b >= 3) {
+      if (a === b) { s.note = o.deuce === 'gold' ? 'Golden point' : o.deuce === 'star' && a >= 5 ? 'Star Point' : 'Deuce'; return ['40', '40']; }
+      s.note = 'Advantage'; return a > b ? ['Ad', '40'] : ['40', 'Ad'];
+    }
+    return [N[a], N[b]];
+  }
+  // sets as the group would say them: 6-4 3-6 10-7
+  function text(sets, flip) { return sets.map(function (x) { return flip ? x[1] + '–' + x[0] : x[0] + '–' + x[1]; }).join(' '); }
+  return { play: play, text: text };
+})();
+if (typeof module !== 'undefined') module.exports = SC;
+
+// A mini league for one group. Every game is two against two, partners change, and points go to people, not pairs.
+// Win 3, draw 2, turning up 1. If some have played more than others, the table can go by points a game instead.
+var LG = (function () {
+  function result(m) {      // [sets a, sets b, games a, games b]
+    var r = [0, 0, 0, 0];
+    m.s.forEach(function (x) { if (x[0] > x[1]) r[0]++; else if (x[1] > x[0]) r[1]++; if (Math.max(x[0], x[1]) > 7) r[x[0] > x[1] ? 2 : 3]++; else { r[2] += x[0]; r[3] += x[1]; } });
+    return r;
+  }
+  function winner(m) { var r = result(m); return r[0] !== r[1] ? (r[0] > r[1] ? 0 : 1) : r[2] !== r[3] ? (r[2] > r[3] ? 0 : 1) : null; }
+  function table(n, ms, avg) {
+    var T = Array.from({ length: n }, function (_, i) { return { i: i, p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0, form: [] }; });
+    ms.slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; }).forEach(function (m) {
+      var r = result(m), w = winner(m);
+      m.p.forEach(function (i, k) {
+        var side = k < 2 ? 0 : 1, x = T[i]; x.p++; x.gd += side ? r[3] - r[2] : r[2] - r[3];
+        if (w === null) { x.d++; x.pts += 2; x.form.push('D'); } else if (w === side) { x.w++; x.pts += 3; x.form.push('W'); } else { x.l++; x.pts += 1; x.form.push('L'); }
+      });
+    });
+    T.forEach(function (x) { x.avg = x.p ? x.pts / x.p : 0; });
+    var played = T.filter(function (x) { return x.p; }), even = played.every(function (x) { return x.p === played[0].p; }), key = function (x) { return avg ? x.avg : x.pts; };
+    T.sort(function (a, b) { return (b.p > 0) - (a.p > 0) || key(b) - key(a) || b.gd - a.gd || b.w - a.w || a.i - b.i; });
+    T.forEach(function (x, k) { var q = T[k - 1]; x.place = q && key(q) === key(x) && q.gd === x.gd && q.w === x.w ? q.place : k + 1; });
+    T.even = even; return T;
+  }
+  // who wins together, and who can't be beaten: only said once a pair has three games behind it
+  function pairs(ms) {
+    var W = {}, V = {};
+    ms.forEach(function (m) {
+      var w = winner(m);
+      [[0, 1, 0], [2, 3, 1]].forEach(function (q) { var a = m.p[q[0]], b = m.p[q[1]], k = Math.min(a, b) + '-' + Math.max(a, b), x = W[k] = W[k] || { a: Math.min(a, b), b: Math.max(a, b), p: 0, w: 0 }; x.p++; if (w === q[2]) x.w++; });
+      if (w === null) return;
+      var win = w ? [2, 3] : [0, 1], lose = w ? [0, 1] : [2, 3];
+      lose.forEach(function (l) { win.forEach(function (v) { var k = m.p[l] + '>' + m.p[v], x = V[k] = V[k] || { who: m.p[l], by: m.p[v], n: 0 }; x.n++; }); });
+    });
+    var best = Object.keys(W).map(function (k) { return W[k]; }).filter(function (x) { return x.p >= 3 && x.w; }).sort(function (a, b) { return b.w / b.p - a.w / a.p || b.p - a.p; })[0] || null;
+    var foe = Object.keys(V).map(function (k) { return V[k]; }).filter(function (x) { return x.n >= 3; }).sort(function (a, b) { return b.n - a.n; })[0] || null;
+    return { best: best, foe: foe };
+  }
+  // whose turn for the balls: among people who still play, whoever has brought them least for the games they've played
+  function balls(n, ms) {
+    var g = Array.from({ length: n }, function (_, i) { return { i: i, p: 0, b: 0, last: '' }; }), any = false;
+    ms.forEach(function (m) { m.p.forEach(function (i) { g[i].p++; }); if (m.b >= 0) { any = true; g[m.b].b++; if (m.d > g[m.b].last) g[m.b].last = m.d; } });
+    if (!any) return null;
+    var t = g.filter(function (x) { return x.p; }).sort(function (a, b) { return a.b / a.p - b.b / b.p || (a.last < b.last ? -1 : a.last > b.last ? 1 : 0) || b.p - a.p || a.i - b.i; })[0];
+    return { i: t.i, b: t.b, p: t.p };
+  }
+  function streak(f) { var l = f[f.length - 1], n = 0; for (var i = f.length - 1; i >= 0 && f[i] === l; i--) n++; return { k: l, n: n }; }
+  return { result: result, winner: winner, table: table, pairs: pairs, balls: balls, streak: streak };
+})();
+if (typeof module !== 'undefined') module.exports = LG;
+
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, KEY = 'ppai-score', G = null, lock = null;
+  var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(G)); } catch (e) { } };
+  var pair = function (k) { return G.n[k * 2] + ' and ' + G.n[k * 2 + 1]; };
+  // names 0,1 are one pair and 2,3 the other. They serve in turn: 0, 2, 1, 3, starting with whoever was picked.
+  var server = function (s) { if (s.serve === null) return -1; var first = G.f, q = first ? [2, 0, 3, 1] : [0, 2, 1, 3]; return q[s.serve]; };
+  function awake() { if (navigator.wakeLock && G && document.visibilityState === 'visible') navigator.wakeLock.request('screen').then(function (l) { lock = l; }, function () { }); }
+  document.addEventListener('visibilitychange', awake);
+  function draw(moved) {
+    $('sc-set').hidden = !!G; $('sc-play').hidden = !G; if (!G) return;
+    var s = SC.play(G.o, G.p.split('')), sv = server(s);
+    [0, 1].forEach(function (k) {
+      $('sc-' + k).innerHTML = '<span class="who">' + [G.n[k * 2], G.n[k * 2 + 1]].map(function (x, i) { return '<span' + (sv === k * 2 + i ? ' class="sv"' : '') + '>' + esc(x) + '<\/span>'; }).join('') + '<\/span><span class="pt">' + (s.over ? (s.win === k ? '🏆' : '') : s.show[k]) + '<\/span><span class="gm">' + s.sets.map(function (x) { return '<i class="' + (x[k] > x[1 - k] ? 'w' : '') + '">' + x[k] + '<\/i>'; }).join('') + (s.over ? '' : '<i class="now">' + s.g[k] + '<\/i>') + '<\/span>';
+      $('sc-' + k).disabled = s.over; $('sc-' + k).setAttribute('aria-label', 'Point to ' + pair(k) + '. Now ' + s.show[k] + ', ' + s.g[k] + ' games');
+    });
+    $('sc-say').textContent = s.over ? pair(s.win) + ' win, ' + SC.text(s.sets, s.win === 1) + '.' : s.ends && G.p ? 'Change ends. ' + G.n[sv] + ' to serve.' : (s.note ? s.note + '. ' : '') + G.n[sv] + ' serves from the ' + s.side + '.';
+    $('sc-say').className = s.over || (s.ends && G.p) || /oint/.test(s.note) ? 'hot' : '';
+    $('sc-undo').disabled = !G.p; $('sc-end').hidden = !s.over && !(s.sets.length || s.g[0] + s.g[1]); $('sc-stop').hidden = s.over; $('sc-done').hidden = !(s.over || G.stop); $('sc-stop').textContent = G.stop ? 'Carry on playing' : 'Out of time? Finish here';
+    if (moved && navigator.vibrate) navigator.vibrate(15);
+  }
+  function sets() { var s = SC.play(G.o, G.p.split('')), a = s.sets.map(function (x) { return [x[0], x[1]]; }); if (!s.over && s.g[0] + s.g[1]) a.push(s.g.slice()); return a; }
+  [0, 1].forEach(function (k) { $('sc-' + k).onclick = function () { if (G.stop) return; G.p += k ? 'b' : 'a'; save(); draw(true); }; });
+  $('sc-undo').onclick = function () { G.p = G.p.slice(0, -1); G.stop = false; save(); draw(); };
+  $('sc-stop').onclick = function () { G.stop = !G.stop; save(); draw(); };
+  function words() { var a = sets(), r = LG.result({ s: a }), w = LG.winner({ s: a }), f = w === 1; return '🎾 ' + (w === null ? pair(0) + ' and ' + pair(1) + ' shared it' : pair(w) + ' beat ' + pair(1 - w)) + ', ' + SC.text(a, f) + (r[0] + r[1] > 2 ? '. That went the distance.' : '.') + '\n\npadelpriceai.com/tools/scoreboard'; }
+  $('sc-wa').onclick = function () { window.open('https://wa.me/?text=' + encodeURIComponent(words()), '_blank', 'noopener'); };
+  $('sc-copy').onclick = function () { var b = this; navigator.clipboard.writeText(words()).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Couldn’t copy'; }).then(function () { setTimeout(function () { b.textContent = 'Copy it'; }, 2000); }); };
+  $('sc-league').onclick = function () { try { localStorage.setItem('ppai-game', JSON.stringify({ n: G.n, s: sets(), d: G.d })); } catch (e) { } location.href = '/tools/league/'; };
+  $('sc-new').onclick = function () {
+    var b = this; if (!b.dataset.sure && !SC.play(G.o, G.p.split('')).over && G.p) { b.dataset.sure = 1; b.textContent = 'Tap again to clear this match'; setTimeout(function () { delete b.dataset.sure; b.textContent = 'New match'; }, 4000); return; }
+    delete b.dataset.sure; b.textContent = 'New match'; G.n.forEach(function (x, i) { $('sc-n' + i).value = x; }); G = null; try { localStorage.removeItem(KEY); } catch (e) { } if (lock) lock.release().catch(function () { }); draw();
+  };
+  $('sc-form').onsubmit = function (e) {
+    e.preventDefault(); var v = function (n) { return document.querySelector('[name=' + n + ']:checked').value; }, t = new Date();
+    G = { n: [0, 1, 2, 3].map(function (i) { return $('sc-n' + i).value.trim().slice(0, 16) || 'Player ' + (i + 1); }), o: { deuce: v('sc-d'), last: v('sc-l') === 'stb' ? 'stb' : 'set', best: v('sc-l') === 'one' ? 1 : 3 }, f: +v('sc-f'), p: '', d: t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2) };
+    save(); draw(); awake(); $('sc-play').scrollIntoView();
+  };
+  try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && Array.isArray(s.n) && s.n.length === 4 && /^[ab]*$/.test(s.p) && s.o) { G = s; awake(); } } catch (e) { }
+  draw();
+})();
+</script></main>
+<footer><div class="wrap cols"><div><p class="fl">Padel<b>Price</b> AI</p><p>What padel really costs in the UK. No fake discounts, no countdown timers.</p><p>Sister site of <a href="https://golfpriceai.com">GolfPrice AI</a>.</p></div><nav aria-label="Prices"><h2>Prices</h2><a href="/rackets/">Racket prices</a><a href="/rackets/cork-padel/">Cork Padel rackets</a><a href="/rackets/davor/">Davor padel rackets</a><a href="/court-prices/">Court prices</a></nav><nav aria-label="Tools and guides"><h2>Tools and guides</h2><a href="/tools/scoreboard/">Scoreboard</a><a href="/tools/league/">Mini league</a><a href="/tools/americano/">Americano maker</a><a href="/tools/split/">Split the court</a><a href="/tools/racket-finder/">Racket finder</a><a href="/tools/cost-calculator/">Cost calculator</a><a href="/guides/">All padel guides</a><a href="/guides/first-kit/">What to buy first</a><a href="/guides/rules/">Rules in five minutes</a></nav><nav aria-label="About"><h2>About</h2><a href="/about/">About us</a><a href="/the-thursday-club/">The Thursday Club</a><a href="/how-we-track-prices/">How we track prices</a><a href="/how-we-make-money/">How we make money</a><a href="/privacy/">Privacy</a></nav></div></footer>
+</body>
+</html>
